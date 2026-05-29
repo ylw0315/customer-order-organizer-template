@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>客户订单自动整理器｜Codex 任务模板</title>
+  <style>
+    :root {
+      --ink: #1a1714;
+      --muted: #70665d;
+      --paper: #fbf7ef;
+      --panel: #fffdfa;
+      --line: #e5d8c8;
+      --green: #1f6b4f;
+      --red: #9d3f32;
+      --gold: #bb8a45;
+      --dark: #14110f;
+      --shadow: 0 20px 60px rgba(41, 28, 16, .12);
+      font-family: "Microsoft YaHei UI", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(135deg, rgba(31, 107, 79, .10), transparent 28%),
+        linear-gradient(180deg, #fffaf2 0%, #f4eadc 54%, #f9f3e9 100%);
+      color: var(--ink);
+    }
+
+    button,
+    textarea,
+    input {
+      font: inherit;
+    }
+
+    .shell {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: var(--dark);
+      color: var(--paper);
+      font-weight: 900;
+    }
+
+    .brand strong,
+    .brand span {
+      display: block;
+    }
+
+    .brand span {
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--panel);
+      color: var(--ink);
+      padding: 10px 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(41, 28, 16, .08);
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      background: #fff6e7;
+    }
+
+    .btn.primary {
+      background: var(--green);
+      border-color: var(--green);
+      color: white;
+    }
+
+    .btn.red {
+      background: var(--red);
+      border-color: var(--red);
+      color: white;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(340px, .95fr);
+      gap: 34px;
+      align-items: center;
+      padding: 46px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 11px;
+      color: var(--green);
+      background: rgba(255, 253, 250, .7);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    h1 {
+      margin: 18px 0 18px;
+      font-size: clamp(42px, 7vw, 82px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1.75;
+    }
+
+    .hero-panel {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 250, .82);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--dark);
+      color: var(--paper);
+      font-weight: 900;
+    }
+
+    .step strong,
+    .step span {
+      display: block;
+    }
+
+    .step span {
+      margin-top: 3px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    section {
+      padding: 34px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4.5vw, 48px);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 16px;
+    }
+
+    .two {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 250, .8);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 12px 40px rgba(41, 28, 16, .08);
+    }
+
+    .tag {
+      display: inline-flex;
+      border-radius: 999px;
+      background: #efe2ce;
+      color: #4d4035;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 13px;
+      margin: 4px 6px 4px 0;
+    }
+
+    .copy-area {
+      width: 100%;
+      min-height: 560px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #171411;
+      color: #fbf7ef;
+      line-height: 1.7;
+      resize: vertical;
+      tab-size: 4;
+      white-space: pre;
+    }
+
+    .chat-input {
+      width: 100%;
+      min-height: 240px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: var(--panel);
+      color: var(--ink);
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .url-box {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px 14px;
+      color: var(--ink);
+      background: var(--panel);
+    }
+
+    pre {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #171411;
+      color: #fbf7ef;
+      padding: 16px;
+      line-height: 1.65;
+      tab-size: 4;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      display: block;
+      white-space: nowrap;
+    }
+
+    thead,
+    tbody,
+    tr {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+    }
+
+    th,
+    td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #efe2ce;
+      font-size: 13px;
+    }
+
+    td {
+      color: #4d4035;
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 12px);
+      opacity: 0;
+      background: var(--dark);
+      color: var(--paper);
+      padding: 12px 16px;
+      border-radius: 999px;
+      transition: .22s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .hero,
+      .two,
+      .three {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 36px 0;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .lead {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mark">表</div>
+        <div>
+          <strong>客户订单自动整理器</strong>
+          <span>Codex 任务模板｜微信聊天记录转 Excel 表格</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" data-copy-url>复制模板链接</button>
+        <button class="btn primary" data-copy-prompt>复制完整任务</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <span class="eyebrow">数字员工任务模板</span>
+          <h1>把混乱聊天变成订单表</h1>
+          <p class="lead">
+            适合微商、电商客服、团购、门店接单。用户只要粘贴微信聊天记录，Codex 就按姓名、电话、地址、商品、数量整理成可复制到 Excel 的表格，并提醒疑似没有回复的价格、发货、库存问题。
+          </p>
+          <div class="actions">
+            <button class="btn primary" data-copy-prompt>复制完整任务</button>
+            <button class="btn red" data-copy-sample>复制测试样例</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel">
+          <h3>任务交付流程</h3>
+          <div class="flow">
+            <div class="step">
+              <div class="num">1</div>
+              <div>
+                <strong>粘贴聊天记录</strong>
+                <span>多客户、多条消息、信息分散都可以。</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <div>
+                <strong>自动整理订单</strong>
+                <span>姓名、电话、地址、商品、数量合并成表。</span>
+              </div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div>
+                <strong>提醒漏回问题</strong>
+                <span>价格、发货、库存、优惠等问题单独标记。</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section>
+        <div class="grid three">
+          <div class="card">
+            <h3>输入</h3>
+            <p>一段微信聊天记录，信息可能混乱、穿插、缺失。</p>
+            <span class="tag">客户姓名</span>
+            <span class="tag">电话地址</span>
+            <span class="tag">商品数量</span>
+          </div>
+          <div class="card">
+            <h3>处理</h3>
+            <p>识别每个客户的订单线索，合并上下文，缺失项明确标记。</p>
+            <span class="tag">不编造</span>
+            <span class="tag">可追溯</span>
+            <span class="tag">需确认</span>
+          </div>
+          <div class="card">
+            <h3>输出</h3>
+            <p>制表符分隔的 TSV 表格，直接复制到 Excel 即可分列。</p>
+            <span class="tag">订单表</span>
+            <span class="tag">漏回提醒</span>
+            <span class="tag">人工确认</span>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid two">
+          <div>
+            <h2>分享链接</h2>
+            <p class="lead">把这个链接发给学员，他们打开后点击“复制完整任务”，再粘贴进 Codex 使用。</p>
+          </div>
+          <div class="card">
+            <input class="url-box" id="templateUrl" readonly>
+            <div class="actions" style="margin-top: 12px;">
+              <button class="btn primary" data-copy-url>复制链接</button>
+              <button class="btn" data-copy-prompt>复制任务</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid two">
+          <div>
+            <h2>粘贴聊天记录</h2>
+            <p class="lead">把真实微信聊天记录先贴在这里，再复制“带聊天记录的任务”，就可以直接交给 Codex 执行。</p>
+            <div class="actions">
+              <button class="btn primary" data-copy-filled>复制带聊天记录的任务</button>
+              <button class="btn" data-clear-chat>清空输入</button>
+            </div>
+          </div>
+          <textarea id="chatInput" class="chat-input" spellcheck="false" placeholder="在这里粘贴微信聊天记录。例如：
+客户A：老板，山茶油怎么卖？
+我：68 一瓶，今天两瓶包邮。
+客户A：那给我来 2 瓶。
+客户A：张姐 13812345678，梅州市梅江区江南街道幸福花园 3 栋 602。"></textarea>
+        </div>
+      </section>
+
+      <section>
+        <h2>输出表格预览</h2>
+        <p class="lead">正式执行时，Codex 会输出 TSV 代码块。复制代码块里的内容到 Excel，会自动按列分开。</p>
+        <div class="card" style="overflow:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>客户姓名</th>
+                <th>电话</th>
+                <th>地址</th>
+                <th>商品</th>
+                <th>数量</th>
+                <th>订单状态</th>
+                <th>缺失信息</th>
+                <th>备注</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td>张姐</td>
+                <td>13812345678</td>
+                <td>梅州市梅江区江南街道幸福花园 3 栋 602</td>
+                <td>山茶油</td>
+                <td>2瓶</td>
+                <td>完整</td>
+                <td>无</td>
+                <td>从客户A上下文合并</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>待补充</td>
+                <td>待补充</td>
+                <td>待补充</td>
+                <td>茶叶</td>
+                <td>2盒</td>
+                <td>缺信息</td>
+                <td>缺姓名、缺电话、缺地址</td>
+                <td>客户表示地址等下发</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid two">
+          <div>
+            <h2>复制进 Codex 的完整任务</h2>
+            <p class="lead">这段就是已经搭好的“客户订单自动整理器”。最后一行替换成真实微信聊天记录即可。</p>
+            <div class="actions">
+              <button class="btn primary" data-copy-prompt>复制完整任务</button>
+              <button class="btn" data-select-prompt>选中文本</button>
+            </div>
+          </div>
+          <textarea id="fullPrompt" class="copy-area" spellcheck="false">你是“客户订单自动整理器”。我会粘贴一段微信聊天记录，里面包含客户下单、补充电话地址、询问价格或发货等内容。聊天记录可能很混乱，可能多人穿插，也可能信息分散在多条消息里。
+
+你的任务不是给建议，而是直接把聊天记录整理成可复制到 Excel 的表格。
+
+请严格按以下规则处理：
+
+1. 从聊天记录中识别每一条订单信息。
+2. 每条订单至少整理这些字段：姓名、电话、地址、商品、数量。
+3. 同一个客户分多条消息提供姓名、电话、地址、商品、数量时，要尽量合并到同一条订单。
+4. 同一客户购买多个商品时，可以按商品拆成多行；姓名、电话、地址保持一致。
+5. 电话优先识别中国大陆 11 位手机号；如果出现座机或微信号，也放到备注里。
+6. 数量要从“2瓶、三盒、来一份、各一件、拍两个”等表达中提取；无法确定就写“待补充”。
+7. 地址要尽量完整提取到省、市、区、街道、小区、门牌号；不完整就保留原文并标记“待补充”。
+8. 不要编造任何没有出现在聊天记录里的信息。
+9. 信息能从上下文推断但不完全确定时，字段写“需确认”，备注说明“从上下文推断”。
+10. 表格必须使用“制表符”分隔，不要用 Markdown 竖线表格，这样用户才能直接复制到 Excel。
+
+请额外检查聊天记录里客户是否问了以下常见问题：
+- 价格类：多少钱、什么价、怎么卖、能优惠吗、包邮吗、运费多少
+- 发货类：什么时候发货、几天到、发什么快递、单号、到哪里了
+- 库存类：还有吗、有货吗、什么颜色、什么规格、保质期
+- 下单类：怎么拍、怎么付款、发链接、能退换吗
+
+如果客户问了这些问题，但后面没有看到商家、客服、我方的明确回复，请在“未回复问题提醒”里标记出来。
+如果聊天记录没有明显说话人，无法判断是否已回复，就标记为“需人工确认”。
+
+输出格式必须严格如下：
+
+一、Excel 可复制订单表
+请输出一个 TSV 表格代码块，表头固定为：
+序号	客户姓名	电话	地址	商品	数量	订单状态	缺失信息	备注
+
+订单状态只允许使用：
+完整
+缺信息
+需确认
+
+缺失信息示例：
+无
+缺电话
+缺地址
+缺商品
+缺数量
+缺姓名
+缺电话、缺地址
+
+二、未回复问题提醒
+请输出一个 TSV 表格代码块，表头固定为：
+序号	客户/线索	问题类型	客户原话	疑似状态	建议回复
+
+疑似状态只允许使用：
+疑似未回复
+需人工确认
+
+建议回复要短，适合直接复制给客户。
+
+三、待人工确认事项
+用简短项目符号列出需要人工确认的内容。
+如果没有，请写“暂无”。
+
+现在请处理以下微信聊天记录：
+
+【在这里粘贴微信聊天记录】</textarea>
+        </div>
+      </section>
+
+      <section>
+        <div class="grid two">
+          <div>
+            <h2>测试样例</h2>
+            <p class="lead">现场演示时可以先用这段验证效果，再换成真实客户聊天记录。</p>
+            <div class="actions">
+              <button class="btn red" data-copy-sample>复制测试样例</button>
+            </div>
+          </div>
+          <pre id="sampleText">客户A：老板，山茶油怎么卖？
+我：68 一瓶，今天两瓶包邮。
+客户A：那给我来 2 瓶。
+客户A：张姐 13812345678，梅州市梅江区江南街道幸福花园 3 栋 602。
+客户B：什么时候发货？
+客户C：蜂蜜还有吗？一斤装多少钱？
+我：蜂蜜有，一斤装 58。
+客户C：李明 13987654321，广东梅州蕉岭县新铺镇，蜂蜜来一瓶。
+客户D：我要两盒茶叶，地址等下发。</pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">已复制</div>
+
+  <script>
+    const promptNode = document.querySelector("#fullPrompt");
+    const sampleNode = document.querySelector("#sampleText");
+    const chatNode = document.querySelector("#chatInput");
+    const urlNode = document.querySelector("#templateUrl");
+    const toastNode = document.querySelector("#toast");
+
+    urlNode.value = window.location.href;
+
+    function showToast(text) {
+      toastNode.textContent = text;
+      toastNode.classList.add("show");
+      window.setTimeout(() => toastNode.classList.remove("show"), 1600);
+    }
+
+    async function copyText(text, label) {
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (error) {
+        const helper = document.createElement("textarea");
+        helper.value = text;
+        document.body.appendChild(helper);
+        helper.select();
+        document.execCommand("copy");
+        helper.remove();
+      }
+      showToast(label || "已复制");
+    }
+
+    function buildFilledPrompt() {
+      const chat = chatNode.value.trim();
+      if (!chat) return promptNode.value;
+      return promptNode.value.replace("【在这里粘贴微信聊天记录】", chat);
+    }
+
+    document.addEventListener("click", (event) => {
+      const promptButton = event.target.closest("[data-copy-prompt]");
+      const sampleButton = event.target.closest("[data-copy-sample]");
+      const urlButton = event.target.closest("[data-copy-url]");
+      const selectButton = event.target.closest("[data-select-prompt]");
+      const filledButton = event.target.closest("[data-copy-filled]");
+      const clearButton = event.target.closest("[data-clear-chat]");
+
+      if (promptButton) copyText(promptNode.value, "完整任务已复制");
+      if (sampleButton) copyText(sampleNode.textContent, "测试样例已复制");
+      if (urlButton) copyText(window.location.href, "模板链接已复制");
+      if (filledButton) copyText(buildFilledPrompt(), chatNode.value.trim() ? "带聊天记录的任务已复制" : "空模板已复制");
+      if (clearButton) {
+        chatNode.value = "";
+        chatNode.focus();
+        showToast("已清空");
+      }
+      if (selectButton) {
+        promptNode.focus();
+        promptNode.select();
+        showToast("已选中文本");
+      }
+    });
+  </script>
+</body>
+</html>
